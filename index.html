@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ClankAgent Dashboard</title>
+<style>
+body{font-family:sans-serif;background:#0f172a;color:#fff;padding:40px}
+.card{background:#1e293b;padding:20px;margin:10px;border-radius:10px;display:inline-block}
+h1{margin-bottom:20px}
+</style>
+</head>
+<body>
+<h1>🤖 ClankAgent Dashboard</h1>
+<div class="card">Quotes: <span id="q">0</span></div>
+<div class="card">Submits: <span id="s">0</span></div>
+<div class="card">Claims: <span id="c">0</span></div>
+<script>
+async function refresh(){
+ const r=await fetch('/api/stats'); const d=await r.json();
+ q.innerText=d.quotes; s.innerText=d.submits; c.innerText=d.claims;
+}
+setInterval(refresh,2000); refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+export function autoPrice(t){let l=t.length/500;return (0.01+l*0.02).toFixed(3)}
